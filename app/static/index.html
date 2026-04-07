@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepDebug - GLM 5.1 Security Auditor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>DeepDebug</h1>
+      <p class="subtitle">Autonomous codebase security auditor powered by GLM 5.1</p>
+
+      <section class="card">
+        <label for="repoUrl">Public GitHub Repository URL</label>
+        <div class="row">
+          <input id="repoUrl" placeholder="https://github.com/owner/repo" />
+          <button id="startBtn">Run Audit</button>
+        </div>
+        <p class="hint">DeepDebug clones the repo, plans the audit with GLM, scans risks, and generates remediation guidance.</p>
+      </section>
+
+      <section class="card" id="statusCard" hidden>
+        <h2>Audit Status</h2>
+        <p id="statusLine">Queued...</p>
+        <progress id="progressBar" max="100" value="0"></progress>
+        <code id="auditId"></code>
+        <div class="row top-gap">
+          <button id="reportBtn" disabled>Download Report (.md)</button>
+        </div>
+        <div class="row top-gap">
+          <div class="token-input-wrap">
+            <input id="githubToken" type="password" placeholder="Optional GitHub token override (repo + pull_request scopes)" />
+            <span class="token-help" tabindex="0" aria-label="Why this token field exists">?</span>
+            <div class="token-tooltip" role="tooltip">
+              (Optional) Leave empty to use the GitHub token configured on the server e.g. <code>GITHUB_TOKEN</code> in
+              <code>.env</code>. Paste a token here if you want to open this PR as a different GitHub user. For
+              cross-owner repositories, use a <strong>classic PAT</strong> with <code>public_repo</code> (or
+              <code>repo</code> for private repos). Fine-grained PATs may fail with fork creation (403).
+            </div>
+          </div>
+          <button id="createPrBtn" disabled>Create GitHub Fix PR</button>
+        </div>
+        <p class="hint" id="prStatusLine">Fix PR status: idle</p>
+      </section>
+
+      <section class="card">
+        <h2>Pipeline Steps</h2>
+        <ul id="steps"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Summary</h2>
+        <div id="summary"></div>
+      </section>
+
+      <section class="card">
+        <h2>Findings</h2>
+        <div id="findingsSnapshot" class="findings-snapshot">
+          <span class="snapshot-chip critical">Critical: 0</span>
+          <span class="snapshot-chip high">High: 0</span>
+          <span class="snapshot-chip medium">Medium: 0</span>
+          <span class="snapshot-chip low">Low: 0</span>
+        </div>
+        <div id="findings"></div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

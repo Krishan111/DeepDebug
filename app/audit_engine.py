@@ -242,7 +242,7 @@ async def run_audit_pipeline(audit_id: str) -> None:
                 "Most common causes: repository too large, checkout path length, or private/invalid URL.",
             ],
             remediation_plan=[
-                "Retry with DEEPDEBUG_WORK_ROOT set to a short path, e.g. C:/dd_runs",
+                "Retry with DEEPDEBUG_WORK_ROOT set to a short writable path (Linux: /tmp/dd_runs, Windows: C:/dd_runs)",
                 "Verify repository URL is public and accessible",
                 "Retry after checking network and git availability",
             ],
@@ -288,7 +288,7 @@ def _clone_repo(repo_url: str, dst: Path) -> None:
     if "filename too long" in lower or "checkout failed" in lower:
         raise RuntimeError(
             "Repository checkout failed (likely Windows path length issue). "
-            "Set DEEPDEBUG_WORK_ROOT to a very short path like C:/dd_runs and retry. "
+            "Set DEEPDEBUG_WORK_ROOT to a short writable path (Linux: /tmp/dd_runs, Windows: C:/dd_runs) and retry. "
             f"Git output: {output}"
         )
     raise RuntimeError(output or "git clone failed")

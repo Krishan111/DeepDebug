@@ -179,9 +179,10 @@ Set required values:
 - `ZAI_MODEL` (default `glm-5.1`)
 - `ZAI_BASE_URL` (default `https://api.z.ai/api/paas/v4`)
 
-Recommended for Windows:
+Recommended paths:
 
-- `DEEPDEBUG_WORK_ROOT=C:/dd_runs`
+- Linux/hosting: `DEEPDEBUG_WORK_ROOT=/tmp/dd_runs`
+- Windows local: `DEEPDEBUG_WORK_ROOT=C:/dd_runs`
 
 ### 3) Run
 
@@ -190,6 +191,40 @@ uvicorn app.main:app --reload
 ```
 
 Open: `http://127.0.0.1:8000`
+
+---
+
+## Deployment (Render)
+
+DeepDebug requires a backend runtime (FastAPI + git + file system writes), so static-only hosting is not enough.
+
+Recommended host: **Render** (free tier, easiest setup, public URL included).
+
+### Option A: blueprint deploy (recommended)
+
+1. Push this repo to GitHub.
+2. In Render, create a new Blueprint and select this repo.
+3. Render reads `render.yaml` and creates the web service automatically.
+4. Set secret env vars in Render dashboard:
+   - `ZAI_API_KEY`
+   - `GITHUB_TOKEN` (optional unless you use PR mode)
+5. Deploy.
+
+### Option B: manual deploy
+
+If not using blueprint:
+
+- Environment: Python
+- Build command: `pip install -r requirements.txt`
+- Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Required env vars:
+  - `ZAI_API_KEY`
+  - `ZAI_MODEL=glm-5.1`
+  - `ZAI_BASE_URL=https://api.z.ai/api/paas/v4`
+  - `DEEPDEBUG_WORK_ROOT=/tmp/dd_runs`
+  - `GITHUB_TOKEN` (optional unless PR mode)
+
+No custom domain is required. Render gives you a default `*.onrender.com` URL.
 
 ---
 
